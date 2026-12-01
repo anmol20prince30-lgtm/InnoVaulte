@@ -1,0 +1,8 @@
+# Netlify settings for InnoVault.
+# Build command and publish folder must agree: "npm run build" creates ./dist, and Netlify publishes ./dist.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
