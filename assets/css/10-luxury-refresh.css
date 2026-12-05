@@ -1,0 +1,476 @@
+/* ================================================================
+   INNOVault — LUXURY VISUAL REFRESH
+   Design direction: midnight editorial / champagne / warm ivory.
+   Presentation-only layer. Existing HTML, IDs, data attributes,
+   event handlers, storage, feed logic and application features remain.
+   ================================================================ */
+:root {
+  --iv-luxe-bg: #080d13;
+  --iv-luxe-bg-2: #0c131b;
+  --iv-luxe-panel: rgba(17, 26, 35, .88);
+  --iv-luxe-panel-soft: rgba(19, 29, 39, .82);
+  --iv-luxe-line: rgba(211, 181, 119, .20);
+  --iv-luxe-line-strong: rgba(211, 181, 119, .38);
+  --iv-luxe-gold: #d5b574;
+  --iv-luxe-gold-bright: #f0d9a4;
+  --iv-luxe-ivory: #f5f0e6;
+  --iv-luxe-muted: #aab4bd;
+  --iv-luxe-green: #8fc3ad;
+  --iv-luxe-radius: 22px;
+  color-scheme: dark;
+}
+
+html, body {
+  background: var(--iv-luxe-bg) !important;
+  color: var(--iv-luxe-ivory);
+}
+body {
+  background-image: linear-gradient(180deg, #080d13 0%, #0b121a 48%, #080d13 100%) !important;
+  color: #e9e7e0 !important;
+  font-family: 'Plus Jakarta Sans', Inter, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -.008em;
+}
+#scene {
+  background:
+    radial-gradient(ellipse at 13% 5%, rgba(180, 139, 71, .16), transparent 34%),
+    radial-gradient(ellipse at 88% 18%, rgba(60, 111, 111, .13), transparent 32%),
+    radial-gradient(ellipse at 50% 100%, rgba(61, 81, 91, .12), transparent 42%),
+    #080d13;
+}
+#scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .14;
+  background-image: linear-gradient(rgba(215, 190, 137, .09) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(215, 190, 137, .09) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+#scene::after {
+  background: linear-gradient(180deg, rgba(8, 13, 19, .14), rgba(8, 13, 19, .52)) !important;
+}
+
+/* Navigation: restrained, precise and high-contrast */
+header.glass-nav {
+  background: rgba(10, 16, 22, .91) !important;
+  border: 1px solid rgba(213, 181, 116, .24) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255,255,255,.045) !important;
+  backdrop-filter: blur(22px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(125%) !important;
+}
+#logo-egg {
+  background: linear-gradient(145deg, #e5cc94, #a98243) !important;
+  color: #15140f !important;
+  border: 1px solid rgba(255, 235, 190, .48) !important;
+  box-shadow: 0 8px 24px rgba(177, 137, 67, .22) !important;
+}
+#header-inner h1 { color: #f5f0e6 !important; letter-spacing: -.045em !important; }
+#header-inner .founder-name, .founder-name {
+  background: linear-gradient(95deg, #f0d9a4, #d4b16e 55%, #f4e5c2) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  animation: none !important;
+}
+#main-nav {
+  background: rgba(4, 9, 14, .66) !important;
+  border: 1px solid rgba(255,255,255,.075) !important;
+  border-radius: 14px !important;
+}
+#main-nav button {
+  color: #b9c0c5 !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
+  transition: color .2s ease, background .2s ease, border-color .2s ease !important;
+}
+#main-nav button:hover {
+  color: #f0d9a4 !important;
+  background: rgba(213, 181, 116, .08) !important;
+}
+#main-nav button[aria-current="page"] {
+  color: #f1dfb9 !important;
+  background: linear-gradient(135deg, rgba(213,181,116,.22), rgba(165,128,69,.11)) !important;
+  border-color: rgba(213,181,116,.30) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+.iv-header-actions > div[role="group"] {
+  background: rgba(4, 9, 14, .62) !important;
+  border-color: rgba(213,181,116,.17) !important;
+}
+.iv-header-actions button, #menu-btn {
+  border-radius: 11px !important;
+}
+#btn-currency-inr, #btn-currency-usd { color: #c8c5bc !important; }
+#phase2-account-btn, #header-inner button.bg-slate-800, #menu-btn {
+  background: rgba(255,255,255,.045) !important;
+  border-color: rgba(255,255,255,.12) !important;
+  color: #e4e1d8 !important;
+}
+#phase2-account-btn:hover, #header-inner button.bg-slate-800:hover, #menu-btn:hover {
+  background: rgba(213,181,116,.10) !important;
+  border-color: rgba(213,181,116,.28) !important;
+}
+#header-inner button[data-action="new"] {
+  background: linear-gradient(135deg, #e5cc94, #b89153) !important;
+  color: #15140f !important;
+  border: 1px solid rgba(255,235,190,.42) !important;
+  box-shadow: 0 8px 22px rgba(177,137,67,.17) !important;
+}
+#header-inner button[data-action="new"]:hover { filter: brightness(1.07); transform: translateY(-1px); }
+#menu-panel {
+  background: #111a23 !important;
+  border: 1px solid rgba(213,181,116,.25) !important;
+  box-shadow: 0 24px 60px rgba(0,0,0,.48) !important;
+}
+
+/* Premium surfaces */
+.glass-panel, .glass-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(19,29,39,.94), rgba(13,21,29,.91)) !important;
+  border: 1px solid var(--iv-luxe-line) !important;
+  border-radius: var(--iv-luxe-radius) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.035) !important;
+  backdrop-filter: blur(16px) saturate(112%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(112%) !important;
+}
+.glass-panel::before, .glass-card::before { opacity: .10 !important; }
+.glass-panel:hover, .glass-card:hover {
+  border-color: rgba(213,181,116,.33) !important;
+  box-shadow: 0 23px 58px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+article.glass-card:hover { transform: translateY(-3px); }
+
+/* Main Workspace hero */
+#app-main section[aria-label="About InnoVault"] {
+  background:
+    radial-gradient(ellipse at 86% 8%, rgba(184,145,79,.14), transparent 36%),
+    linear-gradient(130deg, rgba(20,31,41,.98), rgba(11,19,27,.96)) !important;
+  border-color: rgba(213,181,116,.29) !important;
+  box-shadow: 0 26px 70px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+.iv-kicker {
+  background: rgba(213,181,116,.09) !important;
+  color: #e6cb91 !important;
+  border-color: rgba(213,181,116,.36) !important;
+  letter-spacing: .15em !important;
+}
+.iv-hero-title {
+  color: #f5f0e6 !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.04 !important;
+}
+.iv-hero-title #hero-type {
+  background: linear-gradient(100deg, #f5f0e6 4%, #e6cd99 58%, #c8a76a 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.iv-hero-sub { color: #b9c1c5 !important; line-height: 1.82 !important; }
+.iv-media-card {
+  border-color: rgba(213,181,116,.25) !important;
+  box-shadow: 0 22px 48px rgba(0,0,0,.34) !important;
+}
+.iv-image-caption { color: #f6f0e3 !important; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+.iv-media-card img { filter: saturate(.84) contrast(1.04); }
+.iv-media-card:hover img { filter: saturate(.98) contrast(1.04); }
+.iv-video-card, .iv-photo-showcase { border-color: rgba(213,181,116,.2) !important; }
+#app-main section[aria-label="About InnoVault"] .spark-btn,
+button.bg-indigo-600, button.bg-indigo-500 {
+  background: linear-gradient(135deg, #e5cc94, #b89153) !important;
+  color: #18150f !important;
+  border: 1px solid rgba(255,235,190,.34) !important;
+  box-shadow: 0 9px 24px rgba(177,137,67,.16) !important;
+  animation: none !important;
+}
+#app-main section[aria-label="About InnoVault"] button.bg-white\/5 {
+  background: rgba(255,255,255,.045) !important;
+  border-color: rgba(213,181,116,.24) !important;
+  color: #e9e4d8 !important;
+}
+.caret { background: #dfc386 !important; }
+
+/* Section typography and colour discipline */
+main[data-view] > section > div h2,
+#view-news > section:first-child h2,
+#view-problems > section:first-child h2 {
+  color: #f3eee4 !important;
+  letter-spacing: -.035em !important;
+}
+#view-news > section:first-child h2,
+#view-problems > section:first-child h2 {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: clamp(1.8rem, 3vw, 2.45rem) !important;
+  font-weight: 500 !important;
+}
+#view-news > section:first-child h2 i,
+#view-problems > section:first-child h2 i { color: #dfc386 !important; }
+#view-news > section:first-child h2::before {
+  content: "THE INNOVATION INTELLIGENCE DESK";
+  display: block;
+  margin-bottom: .65rem;
+  color: #d7b978;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .61rem;
+  font-weight: 800;
+  letter-spacing: .22em;
+}
+h3.text-white, h3.text-slate-100 { color: #eee9df !important; }
+.text-slate-300 { color: #b8c0c5 !important; }
+.text-slate-400 { color: #929fa8 !important; }
+.text-indigo-300, .text-indigo-200 { color: #d7c18f !important; }
+.text-orange-300, .text-orange-200, .text-amber-300, .text-amber-200 { color: #e3c68b !important; }
+.text-pink-300, .text-pink-200, .text-purple-300, .text-purple-200 { color: #c5b9a2 !important; }
+.text-cyan-300, .text-cyan-200 { color: #9cc6bd !important; }
+
+/* Startup news — clean editorial cards and market intelligence panels */
+#view-news > section:first-child {
+  background:
+    radial-gradient(ellipse at 92% 10%, rgba(186,145,75,.17), transparent 34%),
+    linear-gradient(130deg, rgba(22,32,41,.98), rgba(11,18,26,.97)) !important;
+  border-color: rgba(213,181,116,.30) !important;
+  padding-top: clamp(1.5rem, 3vw, 2.25rem) !important;
+  padding-bottom: clamp(1.35rem, 2.5vw, 1.9rem) !important;
+}
+#view-news > section:first-child p { color: #aeb9be !important; }
+#wn-kpis > div {
+  background: linear-gradient(145deg, rgba(27,38,47,.94), rgba(14,22,30,.94)) !important;
+  border: 1px solid rgba(213,181,116,.19) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045) !important;
+}
+#wn-kpis > div p:first-child {
+  color: #efd9a8 !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -.025em;
+}
+#wn-kpis > div p:nth-child(2) { color: #e6e2d9 !important; }
+#live-list article, #news-list article {
+  background: linear-gradient(145deg, rgba(22,33,43,.98), rgba(13,21,29,.96)) !important;
+  border: 1px solid rgba(213,181,116,.17) !important;
+  border-radius: 18px !important;
+  padding: 1.1rem !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.17) !important;
+}
+#live-list article:hover, #news-list article:hover {
+  border-color: rgba(213,181,116,.38) !important;
+  transform: translateY(-3px);
+}
+#live-list article h3, #news-list article h3 {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: 1.08rem !important;
+  line-height: 1.42 !important;
+  font-weight: 500 !important;
+  letter-spacing: -.015em;
+}
+#live-list article h3 a, #news-list article h3 a { color: #f1eee6 !important; }
+#live-list article h3 a:hover, #news-list article h3 a:hover { color: #e6cc94 !important; }
+#live-list .iv-news-meta, #live-list .iv-news-meta span { color: #b8c0c5; }
+#live-list .iv-news-meta .font-extrabold { color: #e3c68b !important; letter-spacing: .035em; }
+.iv-news-learning {
+  background: linear-gradient(145deg, rgba(34,43,47,.72), rgba(18,29,35,.78)) !important;
+  border: 1px solid rgba(143,195,173,.24) !important;
+  border-left: 2px solid rgba(143,195,173,.68) !important;
+  border-radius: 14px !important;
+}
+.iv-news-learning .iv-news-learning-label { color: #a8cdbb !important; letter-spacing: .14em !important; }
+.iv-news-learning p { color: #d3d8d4 !important; }
+.iv-news-learning .iv-news-action { color: #e3cf9e !important; }
+.iv-news-source-note, .iv-news-source-note p { color: #99a6a9 !important; }
+#live-status, #news-status, #wn-live-data-status { color: #aeb9be !important; }
+#view-news .iv-news-source-note { border-top: 1px solid rgba(213,181,116,.12); padding-top: .65rem; }
+#wn-map-wrap, .wn-map-wrap {
+  background: radial-gradient(ellipse at 50% 35%, rgba(181,146,82,.13), rgba(9,16,22,.96) 72%) !important;
+  border: 1px solid rgba(213,181,116,.22) !important;
+  border-radius: 18px !important;
+}
+.wn-land { fill: rgba(183,190,172,.16) !important; stroke: rgba(213,181,116,.39) !important; }
+.wn-region .halo { filter: drop-shadow(0 0 5px rgba(213,181,116,.25)); }
+#wn-panel { background: linear-gradient(145deg, rgba(20,31,39,.96), rgba(11,19,26,.96)) !important; }
+#wn-chart, #wn-ring, #wn-board {
+  background: linear-gradient(145deg, rgba(21,32,41,.96), rgba(12,20,28,.96)) !important;
+  border-color: rgba(213,181,116,.18) !important;
+}
+#view-news [data-action="news-period"], #view-news [data-action="news-tag"] {
+  border-radius: 999px !important;
+  transition: .2s ease !important;
+}
+#view-news [data-action="news-period"][aria-pressed="true"] {
+  background: linear-gradient(135deg, #e5cc94, #b89153) !important;
+  color: #17150f !important;
+  border: 1px solid rgba(255,235,190,.38) !important;
+}
+#view-news [data-action="news-tag"][aria-pressed="true"] {
+  color: #f1dfb9 !important;
+  background: rgba(213,181,116,.17) !important;
+  border-color: rgba(213,181,116,.38) !important;
+}
+#view-news [data-action="news-refresh"], #view-news [data-wn="random"] {
+  background: rgba(213,181,116,.10) !important;
+  border: 1px solid rgba(213,181,116,.3) !important;
+  color: #ead8b0 !important;
+}
+#view-news [data-wn="idea"], #view-news [data-wn="idea-live"] {
+  background: rgba(213,181,116,.12) !important;
+  border-color: rgba(213,181,116,.28) !important;
+  color: #ead8b0 !important;
+}
+#view-news [data-wn="idea"]:hover, #view-news [data-wn="idea-live"]:hover { background: rgba(213,181,116,.2) !important; }
+
+/* Filters, search fields, forms and dropdowns */
+.field, input, select, textarea {
+  background: rgba(5,11,16,.76) !important;
+  border: 1px solid rgba(174,184,182,.22) !important;
+  color: #f0ede5 !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.15);
+}
+.field::placeholder, input::placeholder, textarea::placeholder { color: #78878d !important; }
+.field:focus, input:focus, select:focus, textarea:focus {
+  border-color: rgba(213,181,116,.62) !important;
+  box-shadow: 0 0 0 3px rgba(213,181,116,.10) !important;
+  outline: none !important;
+}
+.lbl, .tool-label { color: #ded8ca !important; }
+.hint, .tool-note { color: #a6b1b4 !important; }
+#view-news select, #view-news input { border-color: rgba(213,181,116,.2) !important; }
+#view-problems #prob-form { border-color: rgba(213,181,116,.24) !important; }
+#prob-form h3 { color: #e6cf9c !important; }
+#prob-toggle, #prob-form button[type="submit"] {
+  background: linear-gradient(135deg, #e5cc94, #b89153) !important;
+  color: #18150f !important;
+  border: 1px solid rgba(255,235,190,.36) !important;
+  box-shadow: 0 8px 22px rgba(177,137,67,.15) !important;
+}
+#view-problems #prob-list article, #view-problems #prob-list > div {
+  border-color: rgba(213,181,116,.18) !important;
+}
+
+/* Tools hub and additional cards */
+#view-tools .tool-tab[aria-selected="true"] {
+  color: #f0d9a4 !important;
+  background: rgba(213,181,116,.13) !important;
+  border-color: rgba(213,181,116,.30) !important;
+}
+#view-tools .tool-tab { color: #b8c0c5 !important; }
+.iv-explore-card, .iv-choice-card, .iv-persona-card, .iv-mode-button,
+.iv-wizard-shell, .iv-review-row, .iv-record, .tool-record, .iv-ca-box {
+  background: linear-gradient(145deg, rgba(23,34,42,.94), rgba(13,22,29,.94)) !important;
+  border-color: rgba(213,181,116,.19) !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.14) !important;
+}
+.iv-explore-card:hover, .iv-choice-card:hover, .iv-persona-card:hover {
+  border-color: rgba(213,181,116,.45) !important;
+  box-shadow: 0 16px 36px rgba(0,0,0,.22) !important;
+}
+.iv-explore-card-copy strong, .iv-wizard-heading, .iv-review-row span { color: #eee8dc !important; }
+.iv-explore-card-copy span, .iv-wizard-help, .iv-persona-copy, .iv-mode-description { color: #adb9bb !important; }
+.iv-welcome-hero {
+  background: radial-gradient(ellipse at 90% 10%, rgba(180,143,82,.13), transparent 35%), linear-gradient(140deg, rgba(24,36,43,.96), rgba(12,21,28,.96)) !important;
+  border-color: rgba(213,181,116,.22) !important;
+}
+.iv-progress > span, .iv-ca-progress span { background: linear-gradient(90deg, #b68d4d, #e7d19c) !important; }
+.iv-ca-chip, .tool-btn {
+  background: rgba(255,255,255,.045) !important;
+  border-color: rgba(213,181,116,.24) !important;
+  color: #e5dfd2 !important;
+}
+.iv-ca-chip[aria-pressed="true"], .tool-btn-primary {
+  background: rgba(213,181,116,.16) !important;
+  border-color: rgba(213,181,116,.42) !important;
+  color: #f0d9a4 !important;
+}
+
+/* Consistent secondary controls and dropdown menus */
+button.bg-slate-800, button.bg-slate-900, label.bg-slate-800 {
+  background: rgba(255,255,255,.045) !important;
+  border-color: rgba(255,255,255,.12) !important;
+  color: #dedfd9 !important;
+}
+button.bg-slate-800:hover, label.bg-slate-800:hover { background: rgba(213,181,116,.10) !important; }
+button[class*="border-slate-"], button[class*="border-white/"] { border-color: rgba(213,181,116,.17); }
+#toast {
+  background: #16232b !important;
+  color: #f2eee4 !important;
+  border: 1px solid rgba(213,181,116,.34) !important;
+  box-shadow: 0 18px 44px rgba(0,0,0,.35) !important;
+}
+footer { color: #849197 !important; letter-spacing: .015em; }
+::selection { background: rgba(213,181,116,.35); color: #fff9e9; }
+:focus-visible { outline-color: #e3c68b !important; }
+
+/* Keep the alternate light theme elegant too */
+html.iv-light, html.iv-light body, body.iv-light {
+  background: #f2efe8 !important;
+  color: #253039 !important;
+  --iv-luxe-line: rgba(143,112,59,.19);
+}
+body.iv-light #scene {
+  background: radial-gradient(ellipse at 12% 8%, rgba(217,190,134,.22), transparent 34%),
+              radial-gradient(ellipse at 88% 20%, rgba(145,176,165,.18), transparent 36%), #f2efe8 !important;
+}
+body.iv-light #scene::before { opacity: .10; }
+body.iv-light #scene::after { background: linear-gradient(180deg, rgba(242,239,232,.18), rgba(242,239,232,.45)) !important; }
+body.iv-light header.glass-nav,
+body.iv-light .glass-panel, body.iv-light .glass-card,
+body.iv-light .iv-explore-card, body.iv-light .iv-choice-card,
+body.iv-light .iv-persona-card, body.iv-light .iv-mode-button,
+body.iv-light .iv-wizard-shell, body.iv-light .iv-review-row,
+body.iv-light .iv-record, body.iv-light .tool-record, body.iv-light .iv-ca-box {
+  background: rgba(255,253,248,.94) !important;
+  border-color: rgba(143,112,59,.20) !important;
+  color: #253039 !important;
+  box-shadow: 0 12px 32px rgba(55,48,34,.07) !important;
+}
+body.iv-light #header-inner h1,
+body.iv-light h2, body.iv-light h3, body.iv-light h4,
+body.iv-light .iv-explore-card-copy strong,
+body.iv-light .iv-wizard-heading { color: #253039 !important; }
+body.iv-light p, body.iv-light li, body.iv-light .tool-note,
+body.iv-light .hint, body.iv-light .iv-explore-card-copy span { color: #5c6669 !important; }
+body.iv-light #main-nav { background: rgba(240,236,226,.9) !important; }
+body.iv-light #main-nav button { color: #5b6262 !important; }
+body.iv-light #main-nav button[aria-current="page"] { background: rgba(187,151,88,.18) !important; color: #634d29 !important; }
+body.iv-light #logo-egg { color: #17150f !important; }
+body.iv-light .field, body.iv-light input, body.iv-light select, body.iv-light textarea {
+  background: #fffefa !important; border-color: rgba(114,105,85,.24) !important; color: #253039 !important;
+}
+body.iv-light #app-main section[aria-label="About InnoVault"],
+body.iv-light #view-news > section:first-child,
+body.iv-light .iv-welcome-hero {
+  background: linear-gradient(135deg, #fffdf7, #f0ece2) !important;
+}
+body.iv-light .iv-hero-title, body.iv-light .iv-hero-sub { color: #253039 !important; }
+body.iv-light .iv-hero-title #hero-type { background: linear-gradient(100deg,#293842,#8f6e39); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+body.iv-light #live-list article, body.iv-light #news-list article,
+body.iv-light #wn-kpis > div, body.iv-light #wn-chart,
+body.iv-light #wn-ring, body.iv-light #wn-board {
+  background: #fffdf8 !important; border-color: rgba(143,112,59,.19) !important;
+}
+body.iv-light #live-list article h3 a, body.iv-light #news-list article h3 a { color: #28353d !important; }
+body.iv-light .iv-news-learning { background: #f1f2eb !important; border-color: rgba(106,145,123,.26) !important; }
+body.iv-light .iv-news-learning p { color: #46564f !important; }
+body.iv-light .iv-news-learning .iv-news-learning-label { color: #527b65 !important; }
+body.iv-light #wn-map-wrap, body.iv-light .wn-map-wrap { background: #f1eee5 !important; }
+body.iv-light .text-white, body.iv-light .text-slate-100, body.iv-light .text-slate-200,
+body.iv-light .text-slate-300 { color: #29363d !important; }
+body.iv-light .text-slate-400, body.iv-light .text-slate-500 { color: #687477 !important; }
+body.iv-light #view-news > section:first-child h2::before { color: #947341; }
+body.iv-light footer { color: #687477 !important; }
+
+@media (max-width: 640px) {
+  header.glass-nav { border-radius: 16px !important; }
+  #app-main section[aria-label="About InnoVault"] { padding: 1.15rem .9rem !important; }
+  #view-news > section:first-child h2, #view-problems > section:first-child h2 { font-size: 1.8rem !important; }
+  #live-list article, #news-list article { padding: .95rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
