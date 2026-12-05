@@ -1,38 +1,9 @@
 'use strict';
-
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
-
-const htmlPath = path.resolve(__dirname, '..', 'index.html');
-const html = fs.readFileSync(htmlPath, 'utf8');
-const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
-let checked = 0;
-let match;
-
-while ((match = scriptPattern.exec(html)) !== null) {
-  const attributes = match[1] || '';
-  if (/\bsrc\s*=/i.test(attributes)) continue;
-
-  const typeMatch = attributes.match(/\btype\s*=\s*["']([^"']+)["']/i);
-  const type = (typeMatch && typeMatch[1] || '').toLowerCase();
-  if (type && !['module', 'text/javascript', 'application/javascript', 'application/ecmascript'].includes(type)) continue;
-
-  const source = match[2].trim();
-  if (!source) continue;
-
-  checked += 1;
-  try {
-    new vm.Script(source, { filename: `index.html:inline-script-${checked}` });
-  } catch (error) {
-    console.error(`Inline script ${checked} failed syntax validation: ${error.message}`);
-    process.exitCode = 1;
-  }
-}
-
-if (!checked) {
-  console.error('No inline JavaScript blocks were found to validate.');
-  process.exitCode = 1;
-} else if (!process.exitCode) {
-  console.log(`Syntax validation passed for ${checked} inline JavaScript block(s).`);
-}
+const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
+const root=path.resolve(__dirname,'..'), html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const re=/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi; let count=0;
+function check(src,name){if(!src.trim())return;count++;try{new vm.Script(src,{filename:name});}catch(e){console.error(name+': '+e.message);process.exitCode=1;}}
+let m;while((m=re.exec(html))!==null){if(!/\\bsrc\\s*=/i.test(m[1]||''))check(m[2],'index.html:inline');}
+const dir=path.join(root,'assets/js');
+if(!fs.existsSync(dir)){console.error('Missing assets/js');process.exitCode=1;}else for(const n of fs.readdirSync(dir).filter(x=>x.endsWith('.js')).sort())check(fs.readFileSync(path.join(dir,n),'utf8'),'assets/js/'+n);
+if(!count){console.error('No JavaScript found');process.exitCode=1;}else if(!process.exitCode)console.log('Syntax validation passed for '+count+' JavaScript files/blocks.');
