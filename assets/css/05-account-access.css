@@ -1,0 +1,4 @@
+/* Public browsing is always available. Only the personal dashboard checks for a verified account. */
+  #phase2-auth-modal { z-index: 99999 !important; }
+  #phase2-auth-close[hidden] { display: none !important; }
+  #phase2-auth-role-wrap select { min-height: 44px; }
