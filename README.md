@@ -4,8 +4,8 @@ InnoVault is a static, browser-first workspace for startup ideas, project planni
 
 ## Technology and data boundaries
 
-- The application is a single-page HTML document with vanilla JavaScript and custom CSS.
-- Tailwind CSS is already compiled and inlined in `index.html`; the production build does not need a separate CSS input file.
+- The application is a static single-page app using semantic HTML, vanilla JavaScript, and CSS. `index.html` is the entry point; ordered styles and scripts live in `assets/css/` and `assets/js/`.
+- Tailwind CSS is compiled into `assets/css/01-tailwind-compiled.css`; custom style layers load after it in their original cascade order.
 - Supabase JS is loaded from jsDelivr. Supabase Auth and optional cloud tables are used only when the public project configuration is valid.
 - Most workspace records are stored in this browser's `localStorage`. Account-specific key namespacing reduces accidental mixing on a shared browser, but it is **not encryption or a security boundary**.
 - The Problem Board and Team Workspace are currently browser-local. Team role labels are organizational labels, not server-enforced permissions. They are not real-time multi-user collaboration.
@@ -24,7 +24,7 @@ npm run build
 
 The production site is written to `dist/index.html`. The build clears the previous `dist/` output before copying the current application. Tailwind is already embedded, so there is no separate stylesheet to compile or publish.
 
-The test command checks every inline JavaScript block for syntax errors and runs focused regression tests for the financial scenario model and evidence scoring.
+The test command checks every local JavaScript file and remaining inline JavaScript block for syntax errors and runs focused regression tests for the financial scenario model and evidence scoring.
 
 ## Deployment
 
